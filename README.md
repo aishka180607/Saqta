@@ -25,7 +25,7 @@ A Pap test is free in Kazakhstan for women aged 30 to 74, once every four years.
 > [!IMPORTANT]
 > Saqta is a student prototype. It does not diagnose, does not predict cancer and does not replace a doctor. A low estimated risk never cancels scheduled screening.
 
-## 📱 How it works
+## How it works
 
 <div align="center">
 <img src="screens.png" alt="App screens: welcome, survey, result and diary" width="100%">
