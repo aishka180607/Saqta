@@ -45,7 +45,7 @@ The result is one of four colors. The rules are checked from top to bottom, and 
 > [!NOTE]
 > The rules are always above the model. The screening date comes from the national schedule, so a model error cannot cancel a screening.
 
-## 📊 Results
+## Results
 
 <div align="center">
 
@@ -79,7 +79,7 @@ The result is one of four colors. The rules are checked from top to bottom, and 
 
 </details>
 
-## 🧩 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -138,7 +138,7 @@ saqta-app/                    Mobile app (React Native, Expo)
 
 </details>
 
-## 🚀 How to run
+## How to run
 
 To see only the machine learning part, step 1 is enough.
 
@@ -203,14 +203,14 @@ npx expo start
 
 </details>
 
-## 🔒 Privacy
+## Privacy
 
 - No name, phone number or national ID is asked.
 - Answers, the diary and the screening history are stored only on the phone.
 - The app sends the survey answers and the dates of days with warning symptoms, but not the symptoms themselves.
 - The server does not save anything.
 
-## 🚧 Limitations
+## Limitations
 
 - The model is trained on US data and underestimates the risk for women from Kazakhstan.
 - The Kazakhstan data has no questions about the number of partners or vaccination.
@@ -219,7 +219,7 @@ npx expo start
 - The local demo uses HTTP without encryption. A real product would need HTTPS.
 - Booking is not built in: the button opens the Damumed website.
 
-## 📚 Data and models
+## Data and models
 
 | Source | Used for |
 |---|---|
