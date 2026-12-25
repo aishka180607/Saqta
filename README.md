@@ -10,7 +10,7 @@
 ![React Native](https://img.shields.io/badge/React_Native-Expo-A9456F?style=for-the-badge&logo=react&logoColor=white)
 ![Qwen2.5](https://img.shields.io/badge/Qwen2.5--3B-QLoRA-A9456F?style=for-the-badge)
 
-**[How it works](#-how-it-works)** · **[Results](#-results)** · **[Architecture](#-architecture)** · **[How to run](#-how-to-run)** · **[Limitations](#-limitations)**
+**[How it works](#how-it-works)** · **[Results](#results)** · **[Architecture](#architecture)** · **[How to run](#how-to-run)** · **[Limitations](#limitations)**
 
 Final project for the Machine Learning course, Kazakh-British Technical University (KBTU), 2026
 
@@ -55,6 +55,14 @@ The result is one of four colors. The rules are checked from top to bottom, and 
 
 </div>
 
+We compared three models with 5-fold cross-validation and took XGBoost:
+
+| Model | ROC-AUC |
+|---|:---:|
+| Logistic regression | 0.655 |
+| Random Forest | 0.691 |
+| **XGBoost** | **0.691** |
+
 **The data already shows a signal.** Share of women with high-risk HPV in NHANES 2007-2016 (9,348 women aged 18-59, average 23%):
 
 <img src="data.png" alt="HPV by age, smoking and number of partners" width="100%">
@@ -63,7 +71,7 @@ The result is one of four colors. The rules are checked from top to bottom, and 
 
 <img src="results-us.png" alt="Calibration, ROC-AUC by age, precision, recall and F1 on the US test set" width="100%">
 
-**In Kazakhstan the same model is weaker** and predicts 22% instead of the real 39%. This is why the rules set the screening date:
+**In Kazakhstan the same model is weaker** and predicts 22% instead of the real 39%. The screening date does not depend on the model, it is set by the rules:
 
 <img src="results-kazakhstan.png" alt="Calibration, ROC-AUC and HPV rate on 758 women from Kazakhstan" width="100%">
 
@@ -120,11 +128,14 @@ saqta/                        Server and training
 ├── requirements.txt          Python packages
 ├── ml/                       Training scripts, data and plots
 │   └── 4_nhis_research.py    First idea (predicting cancer itself), a negative result
+├── assistant/                Training examples for the assistant
 └── app/
     ├── main.py               API: /health, /predict, /chat
     ├── risk.py               HPV probability and three main factors
     ├── rules.py              Screening schedule and color
-    ├── assistant.py          Fixed answers, search and language model
+    ├── assistant.py          Search and language model
+    ├── fixed_answers.py      Fixed answers: warning symptoms and schedule
+    ├── language.py           Russian or Kazakh question
     └── knowledge_base.jsonl  Checked texts in Russian and Kazakh
 
 saqta-app/                    Mobile app (React Native, Expo)
@@ -133,6 +144,7 @@ saqta-app/                    Mobile app (React Native, Expo)
     ├── i18n.js               All texts in two languages
     └── db.js                 Local database on the phone
 
+docs/schema.excalidraw        Editable diagram of the system
 *.png                         Pictures for this README
 ```
 
@@ -148,7 +160,7 @@ To see only the machine learning part, step 1 is enough.
 <br>
 
 1. Open `saqta_risk_model.ipynb` in [Google Colab](https://colab.research.google.com).
-2. Upload `nhanes.zip` and `combined soc_gen.dta` to the Colab files panel. Do not rename them.
+2. Upload `nhanes.zip` and `combined soc_gen.dta` (both are in `saqta/ml`) to the Colab files panel. Do not rename them.
 3. Choose **Runtime → Run all**.
 
 </details>
@@ -160,8 +172,10 @@ To see only the machine learning part, step 1 is enough.
 
 1. Open `saqta_qlora.ipynb` in Google Colab.
 2. Choose **Runtime → Change runtime type → T4 GPU**.
-3. Run the cells and upload `qa_train.jsonl` and `qa_val.jsonl` when asked.
+3. Run the cells and upload `qa_train.jsonl` and `qa_val.jsonl` (both are in `saqta/assistant`) when asked.
 4. The notebook also converts the model to GGUF (Q4_K_M, 1.8 GB).
+
+The 400 translation pairs are not published, so there are 670 training examples here instead of 1,070, and the result will be a bit different.
 
 </details>
 
@@ -207,7 +221,7 @@ npx expo start
 
 - No name, phone number or national ID is asked.
 - Answers, the diary and the screening history are stored only on the phone.
-- The app sends the survey answers and the dates of days with warning symptoms, but not the symptoms themselves.
+- For the calculation the app sends the survey answers, the last screening and the dates of days with warning symptoms, but not the symptoms themselves. The chat also sends the question.
 - The server does not save anything.
 
 ## Limitations

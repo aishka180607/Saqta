@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+statsmodels
+joblib
+matplotlib
+httpx
+llama-cpp-python

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Saqta",
+    "slug": "saqta-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": false, "bundleIdentifier": "kz.saqta.app" },
+    "android": {
+      "package": "kz.saqta.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#C23669",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": ["expo-sqlite", "expo-notifications"],
+    "web": { "favicon": "./assets/favicon.png" }
+  }
+}
